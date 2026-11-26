@@ -111,12 +111,13 @@ public class CliController {
 
             switch(input) {
                 case 1 -> {
-                    Task t = new Task();
-                    System.out.print("Titel: ");
-                    t.setTitle(scanner.nextLine());
-                    System.out.print("Beschreibung: ");
-                    t.setDescription(scanner.nextLine());
                     try {
+                        Task t = new Task();
+                        System.out.print("Titel: ");
+                        t.setTitle(scanner.nextLine());
+                        System.out.print("Beschreibung: ");
+                        t.setDescription(scanner.nextLine());
+
                         taskRepository.add(t);
                         System.out.println("Aufgabe wurde hinzugefügt");
                     }

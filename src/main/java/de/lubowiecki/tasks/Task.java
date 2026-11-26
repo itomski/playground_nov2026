@@ -1,12 +1,11 @@
 package de.lubowiecki.tasks;
 
+import java.io.IOException;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
 // Muss als serialisierbar markiert werden
 public class Task implements Serializable {
-
-    private static int count;
 
     private int nr;
     private String title;
@@ -14,12 +13,12 @@ public class Task implements Serializable {
     private LocalDateTime createdAt;
     private LocalDateTime doneAt;
 
-    public Task() {
-        nr = ++count;
+    public Task() throws IOException {
+        nr = CountUtil.get();
         createdAt = LocalDateTime.now();
     }
 
-    public Task(String title, String description) {
+    public Task(String title, String description) throws IOException {
         this(); // Ruft den parameterlosen Konstruktor auf
         this.title = title;
         this.description = description;
