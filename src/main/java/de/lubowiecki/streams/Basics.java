@@ -1,4 +1,4 @@
-package streams;
+package de.lubowiecki.streams;
 
 import java.io.IOException;
 import java.nio.file.Files;
