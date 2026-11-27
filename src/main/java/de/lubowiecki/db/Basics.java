@@ -9,25 +9,31 @@ public class Basics {
 
     static void main() {
 
-        // writeToDB();
+        Produkt p1 = new Produkt("Socken", "Blau, weich, 100% Wolle", 8.99);
+        try {
+            if(insertToDB(p1))
+                System.out.println("Gespeichert!");
+        }
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
         readFromDB();
 
     }
 
-    private static void writeToDB() {
+    private static boolean insertToDB(Produkt produkt) throws SQLException {
+        // try-with-resources kann auch ohne catch/finally arbeiten
         try(Connection verbindung = DriverManager.getConnection(URL);
             Statement stmt = verbindung.createStatement()) {
 
-            final String SQL = "INSERT INTO produkte (name, beschreibung, preis) VALUES('Spaten', 'Ganz tolles Ding', 25.99)";
-            stmt.execute(SQL);
+            final String SQL_TPL = "INSERT INTO produkte (name, beschreibung, preis) VALUES('%s', '%s', '%f')";
+            stmt.execute(String.format(SQL_TPL, produkt.getName(), produkt.getBeschreibung(), produkt.getPreis()));
 
             if(stmt.getUpdateCount() > 0) { // Anzahl durchgeführter Änderungen
-                System.out.println("gespeichert");
+                return true;
             }
         }
-        catch(SQLException e) {
-            System.out.println(e.getMessage());
-        }
+        return false;
     }
 
     private static void readFromDB() {
@@ -50,12 +56,6 @@ public class Basics {
                         results.getString("beschreibung"),
                         results.getDouble("preis")
                 );
-
-//                System.out.println(results.getInt("id")); // Daten einer Spalte ausgeben
-//                System.out.println(results.getString("name"));
-//                System.out.println(results.getString("beschreibung"));
-//                System.out.println(results.getDouble("preis"));
-//                System.out.println();
             }
 
             // Offene Ressource wird am Ende des Blocks automatisch geschlossen
