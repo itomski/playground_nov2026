@@ -8,7 +8,6 @@ public class Aufgabe40 {
     2. berechneFläche
 
     Schreibe 2 Klassen (Kreis und Rechteck), das das Interface implementieren.
-    Verwende als generischen Typ mal Double und mal Interger
+    Verwende als generischen Typ mal Double und mal Integer
     */
-
 }
