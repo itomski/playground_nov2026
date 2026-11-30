@@ -4,7 +4,7 @@ public class Aufgabe40 {
 
     /*
     Schreibe ein generisches Interface mit Namen GeoForm, das 2 abstrakte Methoden enthält.
-    1. berechneVolumenn
+    1. berechneUmfang
     2. berechneFläche
 
     Schreibe 2 Klassen (Kreis und Rechteck), das das Interface implementieren.
