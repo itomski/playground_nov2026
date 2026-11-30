@@ -16,10 +16,11 @@ public class CrudTest {
         // DataMapper - Daten-Klasse + Mapper-Klasse
         // ActiveRecord - Datenklasse enthält DB-Logik
 
-        // Mapper-Klasse
-        ProductRepository repo = new ProductRepository();
 
         try {
+            // Mapper-Klasse
+            ProductRepository repo = new ProductRepository();
+
             // Daten-Klasse
 
             // INSERT
@@ -32,23 +33,23 @@ public class CrudTest {
 //                System.out.println("Gelöscht!");
 
             // READ
-//            for(Produkt p : repo.find()) {
-//                System.out.println(p);
-//            }
+            for(Produkt p : repo.find()) {
+                System.out.println(p);
+            }
 
             // READ
 //            repo.find(15).ifPresent(p -> System.out.println(p));
 
             // UPDATE
-            Optional<Produkt> op = repo.find(6);
-            if(op.isPresent()) {
-                Produkt p = op.get();
-                p.setBeschreibung("Gelb, kratzig, Plastik");
-                p.setPreis(2.99);
-                if(repo.update(p)) {
-                    System.out.println("Geändert!");
-                }
-            }
+//            Optional<Produkt> op = repo.find(6);
+//            if(op.isPresent()) {
+//                Produkt p = op.get();
+//                p.setBeschreibung("Gelb, kratzig, Plastik");
+//                p.setPreis(2.99);
+//                if(repo.update(p)) {
+//                    System.out.println("Geändert!");
+//                }
+//            }
         }
         catch (SQLException e) {
             System.out.println(e.getMessage());

@@ -10,6 +10,10 @@ public class ProductRepository {
     private static final String URL = "jdbc:sqlite:daten.db";
     private static final String TABLE = "produkte";
 
+    public ProductRepository() throws SQLException {
+        createTable();
+    }
+
     public boolean insert(Produkt p) throws SQLException {
         try(Connection verbindung = DriverManager.getConnection(URL);
             Statement stmt = verbindung.createStatement()) {
@@ -105,7 +109,16 @@ public class ProductRepository {
     }
 
     private boolean createTable() throws SQLException {
-        // Baut die DB-Tabelle auf, falls noch nicht vorhanden
-        throw new UnsupportedOperationException("Noch nicht implementiert");
+
+        final String SQL = "CREATE TABLE IF NOT EXISTS " + TABLE + " (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "name TEXT NOT NULL, " +
+                "beschreibung TEXT, " +
+                "preis REAL NOT NULL)";
+
+        try(Connection verbindung = DriverManager.getConnection(URL); // liefert eine DB-Verbindung
+            Statement stmt = verbindung.createStatement()) {
+             return stmt.execute(SQL);
+        }
     }
 }
