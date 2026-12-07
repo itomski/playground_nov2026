@@ -20,4 +20,16 @@ public class Aufgabe44 {
     Info: https://studyflix.de/informatik/caesar-verschlusselung-1606
      */
 
+    public static void main(String[] args) {
+
+        String text = "ABC";
+        String[] sammlung = text.split("");
+        StringBuilder erg = new StringBuilder();
+        int verschiebung = 3;
+        for(String zeichen : sammlung) {
+            int zeichenCode = zeichen.charAt(0) + verschiebung;
+            erg.append((char)zeichenCode);
+        }
+        System.out.println(erg);
+    }
 }
