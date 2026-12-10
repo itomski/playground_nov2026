@@ -10,6 +10,14 @@ public class Aufgabe49 {
     Es soll verschiedene Motor-Arten mit unterschiedlicher Leistung geben.
     Jedes fahrzeug kann nur einen Motor haben.
 
+    ---
+    Klasse Fahrzeug mit typischen Informationen
+    Klasse/Interface Motor
+        Davon ggfl. weitere Unterklassen für verschiedene Motorarten
+
+    Das Fahrzeug bekommt den Motor zugewiesen
+    ---
+
     Stelle sicher, dass die Reifen als Objekte im Fahrzeug abgelegt werden.
     Die Reifen können ausgetauscht werden.
     Es soll verschiedene Reifen-Arten mit unterschiedlichen Spezifikationen geben.
@@ -24,5 +32,4 @@ public class Aufgabe49 {
 
    Teste die Klassen.
      */
-
 }
