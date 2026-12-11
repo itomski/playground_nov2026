@@ -2,6 +2,8 @@ package de.lubowiecki.tests;
 
 import com.sun.source.tree.BreakTree;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.Locale;
 
@@ -127,6 +129,47 @@ public class Test5_1 {
         System.out.println(Integer.parseInt("012")); // Führende 0 wird ignoriert
         System.out.println(Integer.parseInt("012", 8)); // Zahlensystem wird vorgegeben
 
+        String s1 = "Moin", s2 = "XYZ", s3;
+
+        Object o2 = "Moin Moin";
+
+        if(o2 instanceof String) { // Java prüft, ob der Objekttyp ein String ist
+            System.out.println("Jup! Ist ein String");
+            String text = (String) o2;
+            System.out.println(text.toUpperCase());
+        }
+
+        if(o2 instanceof String text) { // Java prüft, ob der Objekttyp ein String ist und führt einen Cast aus
+            System.out.println("Jup! Ist ein String");
+            System.out.println(text.toUpperCase());
+        }
+
+        char[] ca = {'A','B','C'};
+        String s4 = new String(ca); // String aus dem Char-Array
+        StringBuilder sb = new StringBuilder();
+        sb.append(ca);
+
+        String part = String.copyValueOf(ca, 1, 2);
+        System.out.println(part);
+
+        char[] ca2 = new char[4];
+        ca2[0] = 65;
+        ca2[1] = 65;
+        String out = "123456789";
+        out.getChars(0,2, ca2, 0);
+        for(char c : ca2) {
+            System.out.println(c);
+        }
+
+        System.out.println();
+
+        String[] parts = "A,B,C".split(",");
+        System.out.println(Arrays.toString(parts));
+        String str2 = String.join("-", parts);
+        System.out.println(str2);
+
+        LocalDate ld = LocalDate.now();
+        LocalDateTime ldt = ld.atTime(11, 25);
     }
 }
 
